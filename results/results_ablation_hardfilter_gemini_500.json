@@ -1,0 +1,43 @@
+{
+  "config": {
+    "seed": 42,
+    "max_samples": 300,
+    "temperature": 0,
+    "model": "gemini-2.5-flash",
+    "n_bootstrap": 1000,
+    "ci": 95,
+    "sleep": 5.0,
+    "max_summary_chars": 500,
+    "ckpt_dir": "checkpoints_gemini",
+    "note": "Hard Filter only (no FAISS), 500-char truncation. Identical to Baseline 3 except Progress-based filtering. Summaries truncated to 500 chars to match Baseline 3 condition, ensuring fair comparison across models (Claude and Gemini) and against Baseline 3. Coexists with original full-text version."
+  },
+  "results": [
+    {
+      "name": "HardFilterOnly_500",
+      "accuracy": 0.65,
+      "acc_ci": [
+        0.5933333333333334,
+        0.7066666666666667
+      ],
+      "precision": 0.6347305389221557,
+      "recall": 0.7066666666666667,
+      "f1": 0.668769716088328,
+      "f1_ci": [
+        0.605422401518747,
+        0.7278486200456527
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.6901,
+        "spy_x_family": 0.5955,
+        "mob_psycho_100": 0.5455,
+        "demon_slayer_kimetsu_no_yaiba": 0.7222
+      },
+      "distance_results": {
+        "0-2": 0.5128,
+        "3-5": 0.5217,
+        "6+": 0.7023
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "config": {
+    "seed": 42,
+    "max_samples": 300,
+    "temperature": 0,
+    "model": "gemini-2.5-flash",
+    "n_bootstrap": 1000,
+    "ci": 95,
+    "max_chars": 500,
+    "note": "Baseline3 재측정: 500자 절삭 조건. Claude와 동일 조건으로 맥락 길이 통제."
+  },
+  "baseline3_truncated": {
+    "name": "Baseline3_StaticContext_Truncated",
+    "accuracy": 0.5266666666666666,
+    "acc_ci": [
+      0.47,
+      0.58
+    ],
+    "precision": 0.5229885057471264,
+    "recall": 0.6066666666666667,
+    "f1": 0.5617283950617284,
+    "f1_ci": [
+      0.493122237297037,
+      0.6221095599498677
+    ],
+    "n": 300,
+    "show_results": {
+      "dr_stone": 0.5,
+      "spy_x_family": 0.5056,
+      "mob_psycho_100": 0.5758,
+      "demon_slayer_kimetsu_no_yaiba": 0.6389
+    },
+    "distance_results": {
+      "0-2": 0.4872,
+      "3-5": 0.4783,
+      "6+": 0.5442
+    }
+  }
+}

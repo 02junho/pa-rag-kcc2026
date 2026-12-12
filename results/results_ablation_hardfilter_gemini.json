@@ -1,0 +1,42 @@
+{
+  "config": {
+    "seed": 42,
+    "max_samples": 300,
+    "temperature": 0,
+    "model": "gemini-2.5-flash",
+    "n_bootstrap": 1000,
+    "ci": 95,
+    "sleep": 5.0,
+    "ckpt_dir": "checkpoints_gemini",
+    "note": "Hard Filter only (no FAISS). Identical to Baseline 3 except Progress-based filtering applied to episode summaries. Full summaries used (1M context)."
+  },
+  "results": [
+    {
+      "name": "HardFilterOnly",
+      "accuracy": 0.7033333333333334,
+      "acc_ci": [
+        0.65325,
+        0.75
+      ],
+      "precision": 0.6967741935483871,
+      "recall": 0.72,
+      "f1": 0.7081967213114754,
+      "f1_ci": [
+        0.6464594928880644,
+        0.7605375786887763
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.7324,
+        "spy_x_family": 0.6517,
+        "mob_psycho_100": 0.5455,
+        "demon_slayer_kimetsu_no_yaiba": 0.8611
+      },
+      "distance_results": {
+        "0-2": 0.6154,
+        "3-5": 0.6957,
+        "6+": 0.7209
+      }
+    }
+  ]
+}

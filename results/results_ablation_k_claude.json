@@ -1,0 +1,96 @@
+{
+  "config": {
+    "seed": 42,
+    "max_samples": 300,
+    "temperature": 0,
+    "model": "claude-haiku-4-5-20251001",
+    "n_bootstrap": 1000,
+    "ci": 95,
+    "sleep_pa_rag": 4.0,
+    "ckpt_dir": "checkpoints_claude",
+    "note": "k sensitivity analysis. All conditions identical to PA-RAG Default except FAISS top_k value. Checkpoints separated from Gemini to avoid collision."
+  },
+  "k_sensitivity": [
+    {
+      "name": "PA-RAG_k1",
+      "accuracy": 0.6466666666666666,
+      "acc_ci": [
+        0.59,
+        0.7
+      ],
+      "precision": 0.7115384615384616,
+      "recall": 0.49333333333333335,
+      "f1": 0.5826771653543307,
+      "f1_ci": [
+        0.5061199901647405,
+        0.6523748888349907
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.662,
+        "spy_x_family": 0.6742,
+        "mob_psycho_100": 0.4545,
+        "demon_slayer_kimetsu_no_yaiba": 0.6944
+      },
+      "distance_results": {
+        "0-2": 0.4615,
+        "3-5": 0.6304,
+        "6+": 0.6837
+      }
+    },
+    {
+      "name": "PA-RAG_Default",
+      "accuracy": 0.6633333333333333,
+      "acc_ci": [
+        0.6,
+        0.7
+      ],
+      "precision": 0.7169811320754716,
+      "recall": 0.5066666666666667,
+      "f1": 0.59375,
+      "f1_ci": [
+        0.5217391304347826,
+        0.6591760299625468
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.6549,
+        "spy_x_family": 0.6404,
+        "mob_psycho_100": 0.6364,
+        "demon_slayer_kimetsu_no_yaiba": 0.6944
+      },
+      "distance_results": {
+        "0-2": 0.5128,
+        "3-5": 0.5435,
+        "6+": 0.7023
+      }
+    },
+    {
+      "name": "PA-RAG_k5",
+      "accuracy": 0.66,
+      "acc_ci": [
+        0.6066666666666667,
+        0.71
+      ],
+      "precision": 0.7448979591836735,
+      "recall": 0.4866666666666667,
+      "f1": 0.5887096774193549,
+      "f1_ci": [
+        0.5123670459178,
+        0.6567191716693287
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.662,
+        "spy_x_family": 0.6292,
+        "mob_psycho_100": 0.6667,
+        "demon_slayer_kimetsu_no_yaiba": 0.7222
+      },
+      "distance_results": {
+        "0-2": 0.5641,
+        "3-5": 0.5217,
+        "6+": 0.707
+      }
+    }
+  ]
+}

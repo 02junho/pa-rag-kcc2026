@@ -1,0 +1,238 @@
+{
+  "config": {
+    "seed": 42,
+    "max_samples": 300,
+    "temperature": 0,
+    "model": "claude-haiku-4-5-20251001",
+    "n_bootstrap": 1000,
+    "ci": 95,
+    "tier": 1,
+    "sleep_b1_b2": 1.5,
+    "sleep_b3": 15.0,
+    "sleep_pa_rag": 4.0,
+    "max_summary_chars": 500,
+    "note": "Baseline3 truncates summaries to 500 chars to stay within Tier 1 TPM limit (50K tokens/min). PA-RAG uses full summaries via FAISS top-3 retrieval."
+  },
+  "main": [
+    {
+      "name": "Baseline1_TextOnly",
+      "accuracy": 0.48,
+      "acc_ci": [
+        0.4266666666666667,
+        0.5333333333333333
+      ],
+      "precision": 0.4827586206896552,
+      "recall": 0.56,
+      "f1": 0.5185185185185185,
+      "f1_ci": [
+        0.45159709044908286,
+        0.5763882256072458
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.4507,
+        "spy_x_family": 0.4944,
+        "mob_psycho_100": 0.5152,
+        "demon_slayer_kimetsu_no_yaiba": 0.5278
+      },
+      "distance_results": {
+        "0-2": 0.4359,
+        "3-5": 0.5435,
+        "6+": 0.4744
+      }
+    },
+    {
+      "name": "Baseline2_ProgressMeta",
+      "accuracy": 0.5466666666666666,
+      "acc_ci": [
+        0.49,
+        0.5966666666666667
+      ],
+      "precision": 0.5660377358490566,
+      "recall": 0.4,
+      "f1": 0.46875,
+      "f1_ci": [
+        0.39512781791007595,
+        0.5405455455455456
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.5493,
+        "spy_x_family": 0.618,
+        "mob_psycho_100": 0.4848,
+        "demon_slayer_kimetsu_no_yaiba": 0.4167
+      },
+      "distance_results": {
+        "0-2": 0.4103,
+        "3-5": 0.5217,
+        "6+": 0.5767
+      }
+    },
+    {
+      "name": "Baseline3_StaticContext",
+      "accuracy": 0.55,
+      "acc_ci": [
+        0.49333333333333335,
+        0.6033333333333334
+      ],
+      "precision": 0.556390977443609,
+      "recall": 0.49333333333333335,
+      "f1": 0.5229681978798587,
+      "f1_ci": [
+        0.4520949202817946,
+        0.5926042762004907
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.5423,
+        "spy_x_family": 0.5506,
+        "mob_psycho_100": 0.5758,
+        "demon_slayer_kimetsu_no_yaiba": 0.5556
+      },
+      "distance_results": {
+        "0-2": 0.4359,
+        "3-5": 0.5,
+        "6+": 0.5814
+      }
+    },
+    {
+      "name": "PA-RAG_Default",
+      "accuracy": 0.6633333333333333,
+      "acc_ci": [
+        0.61325,
+        0.71
+      ],
+      "precision": 0.7247706422018348,
+      "recall": 0.5266666666666666,
+      "f1": 0.61003861003861,
+      "f1_ci": [
+        0.5396292113683417,
+        0.6736860768943636
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.6831,
+        "spy_x_family": 0.6404,
+        "mob_psycho_100": 0.6061,
+        "demon_slayer_kimetsu_no_yaiba": 0.6944
+      },
+      "distance_results": {
+        "0-2": 0.5641,
+        "3-5": 0.5435,
+        "6+": 0.707
+      }
+    }
+  ],
+  "ablation1": [
+    {
+      "name": "PA-RAG_Default",
+      "accuracy": 0.6633333333333333,
+      "acc_ci": [
+        0.61325,
+        0.71
+      ],
+      "precision": 0.7247706422018348,
+      "recall": 0.5266666666666666,
+      "f1": 0.61003861003861,
+      "f1_ci": [
+        0.5396292113683417,
+        0.6736860768943636
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.6831,
+        "spy_x_family": 0.6404,
+        "mob_psycho_100": 0.6061,
+        "demon_slayer_kimetsu_no_yaiba": 0.6944
+      },
+      "distance_results": {
+        "0-2": 0.5641,
+        "3-5": 0.5435,
+        "6+": 0.707
+      }
+    },
+    {
+      "name": "PA-RAG_Sensitive",
+      "accuracy": 0.6966666666666667,
+      "acc_ci": [
+        0.6433333333333333,
+        0.7466666666666667
+      ],
+      "precision": 0.7757009345794392,
+      "recall": 0.5533333333333333,
+      "f1": 0.6459143968871596,
+      "f1_ci": [
+        0.5762368764152885,
+        0.7122302158273381
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.7254,
+        "spy_x_family": 0.7079,
+        "mob_psycho_100": 0.4848,
+        "demon_slayer_kimetsu_no_yaiba": 0.75
+      },
+      "distance_results": {
+        "0-2": 0.5641,
+        "3-5": 0.6087,
+        "6+": 0.7395
+      }
+    }
+  ],
+  "ablation2": [
+    {
+      "name": "PA-RAG_Sensitive",
+      "accuracy": 0.6966666666666667,
+      "acc_ci": [
+        0.6433333333333333,
+        0.7466666666666667
+      ],
+      "precision": 0.7757009345794392,
+      "recall": 0.5533333333333333,
+      "f1": 0.6459143968871596,
+      "f1_ci": [
+        0.5762368764152885,
+        0.7122302158273381
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.7254,
+        "spy_x_family": 0.7079,
+        "mob_psycho_100": 0.4848,
+        "demon_slayer_kimetsu_no_yaiba": 0.75
+      },
+      "distance_results": {
+        "0-2": 0.5641,
+        "3-5": 0.6087,
+        "6+": 0.7395
+      }
+    },
+    {
+      "name": "PA-RAG_FewShot",
+      "accuracy": 0.68,
+      "acc_ci": [
+        0.6266666666666667,
+        0.7333333333333333
+      ],
+      "precision": 0.684931506849315,
+      "recall": 0.6666666666666666,
+      "f1": 0.6756756756756757,
+      "f1_ci": [
+        0.6115060404506583,
+        0.7342865743527995
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.7254,
+        "spy_x_family": 0.6404,
+        "mob_psycho_100": 0.5758,
+        "demon_slayer_kimetsu_no_yaiba": 0.6944
+      },
+      "distance_results": {
+        "0-2": 0.6154,
+        "3-5": 0.587,
+        "6+": 0.7116
+      }
+    }
+  ]
+}

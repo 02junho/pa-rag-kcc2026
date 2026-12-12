@@ -1,0 +1,43 @@
+{
+  "config": {
+    "seed": 42,
+    "max_samples": 300,
+    "temperature": 0,
+    "model": "claude-haiku-4-5-20251001",
+    "n_bootstrap": 1000,
+    "ci": 95,
+    "sleep": 15.0,
+    "max_summary_chars": 500,
+    "ckpt_dir": "checkpoints_claude",
+    "note": "Hard Filter only (no FAISS). Identical to Baseline 3 except Progress-based filtering applied to episode summaries. Summaries truncated to 500 chars for Tier 1 TPM compliance."
+  },
+  "results": [
+    {
+      "name": "HardFilterOnly",
+      "accuracy": 0.6533333333333333,
+      "acc_ci": [
+        0.5966666666666667,
+        0.7033333333333334
+      ],
+      "precision": 0.7169811320754716,
+      "recall": 0.5066666666666667,
+      "f1": 0.59375,
+      "f1_ci": [
+        0.5178760072830848,
+        0.65718715393134
+      ],
+      "n": 300,
+      "show_results": {
+        "dr_stone": 0.662,
+        "spy_x_family": 0.6292,
+        "mob_psycho_100": 0.6364,
+        "demon_slayer_kimetsu_no_yaiba": 0.6944
+      },
+      "distance_results": {
+        "0-2": 0.5641,
+        "3-5": 0.587,
+        "6+": 0.6837
+      }
+    }
+  ]
+}
