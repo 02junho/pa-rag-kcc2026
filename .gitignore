@@ -1,6 +1,6 @@
 .env
-data/
-checkpoints*/
+/data/
+/checkpoints*/
 __pycache__/
 *.pyc
 .DS_Store
