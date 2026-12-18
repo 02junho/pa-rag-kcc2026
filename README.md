@@ -1,7 +1,8 @@
 # PA-RAG: 진행도 인식 RAG 기반 조건부 스포일러 판별
 
 > KCC 2026 (한국정보과학회 한국컴퓨터종합학술대회) 제1저자 논문 실험 코드
-> 논문: [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929919)
+> 논문: [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929919)  
+> 연구실: 한성대학교 [IRIS 연구실](https://hansung.science/)
 
 같은 댓글이라도 사용자가 어디까지 봤는지에 따라 스포일러일 수도, 아닐 수도 있습니다.
 LLM에게 프롬프트로 "본 회차 이후 정보는 쓰지 말라"고 지시하는 대신, **검색 단계에서 사용자가 본 회차까지의 줄거리만 남기도록** 구조를 바꿔 판별 정확도를 높였습니다.
